@@ -23,7 +23,7 @@ function taskCard([id,title,desc,route,url]) {
   <div><h3>${title}</h3><p>${desc}</p><div class="actions">
   <select aria-label="${esc(title)} 담당자" data-key="${key}.owner">${owners.map(([v,l])=>`<option value="${v}" ${owner===v?'selected':''}>${l}</option>`).join('')}</select>
   <button class="button ghost" data-task="${id}" data-status="${status === 'later' ? 'todo' : 'later'}" ${status === 'done' ? 'hidden' : ''}>${status === 'later' ? '다시 할 일로' : '미루기'}</button>
-  ${route ? `<a class="button ghost" href="#${route}">자세히</a>` : ''}${source(url)}</div></div></article>`;
+  ${route && route !== 'family' ? `<a class="button ghost" href="#${route}">자세히</a>` : ''}${source(url)}</div></div></article>`;
 }
 function home(sub) {
   const chosen = stages.find(s=>s[0] === sub) || stages[0];

@@ -22,6 +22,7 @@ function render(hash, saved = {}) {
 }
 test('the public home defaults to the stage guide and old private hashes do not expose private features', () => {
   assert.match(render(''), /성장 단계별 안내/);
+  assert.doesNotMatch(render(''), /href=.?#family/);
   assert.equal(render('#family'), render(''));
   assert.equal(render('#camera'), render(''));
 });
