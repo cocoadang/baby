@@ -8,3 +8,5 @@ node_modules/
 *.tar.gz
 camera/
 firebase-family/
+firebase.private.generated.json
+.firebase/

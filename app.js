@@ -1,11 +1,8 @@
 (function app(){
 const main = document.querySelector('#main');
 const sync = document.querySelector('#sync');
-const localKey = 'baby-guide-local-v1';
+const localKey = 'dsoom-public-checklist-v1';
 const won = new Intl.NumberFormat('ko-KR', { style:'currency', currency:'KRW' });
-const today = () => new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Seoul',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());
-const day = (s) => Date.parse(s + 'T00:00:00Z') / 86400000;
-const dueDefault = '';
 const value = (key, fallback = '') => state[key] ?? fallback;
 const esc = (v) => String(v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const source = (url, label = '원문 보기') => url ? `<a class="source" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${label}</a>` : '';
@@ -13,23 +10,6 @@ let state = {};
 let filter = '전체';
 let country = '전체';
 
-function ageAt(birth, current) {
-  const [by,bm,bd] = birth.split('-').map(Number);
-  const [cy,cm,cd] = current.split('-').map(Number);
-  const last = new Date(Date.UTC(cy, cm, 0)).getUTCDate();
-  return Math.max(0, (cy-by)*12 + cm-bm - Number(cd < Math.min(bd,last)));
-}
-function lifecycle() {
-  const date = today(), birth = value('profile.birth'), due = value('profile.due',dueDefault) || dueDefault;
-  const distance = day(due) - day(date);
-  if (!birth || day(birth) > day(date)) {
-    if (!due) return { key:'prenatal', count:'미설정', date:'', caption:'출산 예정일' };
-    return { key:'prenatal', count:distance > 0 ? `D−${distance}` : distance === 0 ? 'D-day' : `D+${-distance}`, date:due, caption:'출산 예정일' };
-  }
-  const age = ageAt(birth,date);
-  const key = age <= 3 ? 'early' : age <= 6 ? 'middle' : age < 12 ? 'late' : age < 36 ? 'toddler' : age < 72 ? 'preschool' : 'schoolage';
-  return { key, count:age < 24 ? `${age}개월` : `만 ${Math.floor(age/12)}세`, date:birth, caption:'출생일' };
-}
 function head(title, description) {
   return `<div class="pagehead"><h1>${title}</h1><p>${description}</p></div>`;
 }
@@ -46,24 +26,19 @@ function taskCard([id,title,desc,route,url]) {
   ${route ? `<a class="button ghost" href="#${route}">자세히</a>` : ''}${source(url)}</div></div></article>`;
 }
 function home(sub) {
-  const current = lifecycle();
-  const chosen = stages.find(s=>s[0] === sub) || stages.find(s=>s[0] === current.key);
+  const chosen = stages.find(s=>s[0] === sub) || stages[0];
   const [,label,tasks] = chosen;
   const active = tasks.filter(([id])=>value(`task.${id}.status`,'todo') === 'todo');
   const kept = tasks.filter(([id])=>value(`task.${id}.status`,'todo') !== 'todo');
   const next = stages[stages.indexOf(chosen)+1];
-  const events = [['back','복직 예정일'],['care','어린이집 희망 입소일']]
-    .map(([key,label]) => [value(`profile.${key}`),label]).filter(([date])=>date).sort(([a],[b])=>a.localeCompare(b));
-  return `<section class="hero"><div><div class="meta">${current.caption} ${current.date.replaceAll('-','.')}</div><h1>${label}</h1>
-  <p>${sub && chosen[0] !== current.key ? '미리 보는 성장 단계' : '지금 필요한 준비를 두 분이 함께 챙기세요.'}</p></div>
-  <div class="count"><strong>${current.count}</strong><span>${current.key === 'prenatal' ? '예정일까지' : '현재 나이'}</span></div></section>
+  return `<section class="hero"><div><div class="meta">성장 단계별 안내</div><h1>${label}</h1><p>지금 필요한 준비를 체크리스트로 챙겨보세요.</p></div></section>
   <div class="grid"><div class="stack"><section><div class="section-head"><h2>지금 할 일</h2><span class="meta">${tasks.filter(([id])=>value(`task.${id}.status`) === 'done').length} / ${tasks.length} 완료</span></div>
   <div class="stack">${active.slice(0,3).map(taskCard).join('') || '<div class="empty">지금 할 일이 없습니다.</div>'}</div></section>
   ${active.length > 3 ? `<section><h2>곧 준비할 일</h2><div class="stack">${active.slice(3).map(taskCard).join('')}</div></section>` : ''}
   ${kept.length ? `<details class="panel" open><summary>완료하거나 미룬 일 · ${kept.length}개</summary><div class="stack">${kept.map(taskCard).join('')}</div></details>` : ''}
   ${next ? `<section class="panel"><h2>다음 시기</h2><p><a href="#home/${next[0]}">${next[1]}</a> · ${next[2][0][1]}</p></section>` : ''}</div>
-  <aside class="stack"><section class="panel"><h2>성장 일정</h2><ul class="timeline">${stages.map(([key,name])=>`<li><a href="#home/${key}" ${key===chosen[0]?'aria-current="step"':''}>${name}${key===current.key?' · 현재':''}</a></li>`).join('')}</ul></section>
-  <section class="panel"><h2>가족 일정</h2>${events.map(([date,label])=>`<p><strong>${label}</strong> ${esc(date)}</p>`).join('') || '<p class="help">복직과 어린이집 희망 입소일을 기록할 수 있습니다.</p>'}<a href="#family">일정 수정</a></section></aside></div>`;
+  <aside class="stack"><section class="panel"><h2>성장 일정</h2><ul class="timeline">${stages.map(([key,name])=>`<li><a href="#home/${key}" ${key===chosen[0]?'aria-current="step"':''}>${name}</a></li>`).join('')}</ul></section>
+</aside></div>`;
 }
 function item(s) {
   const [id,title,category,unit,initial,when,desc,url] = s;
@@ -119,97 +94,9 @@ function comparePage(sub){
   <section class="pagehead"><h2 class="section-head">나라별 현장 사례</h2><div class="filters" aria-label="국가">${nations.map(n=>`<button class="chip ${n===country?'active':''}" aria-pressed="${n===country}" data-country="${n}">${n}</button>`).join('')}</div>
   <div class="cards">${cases.filter(row=>country==='전체'||row[0]===country).map(caseCard).join('')}</div></section>` + groupSummary;
 }
-function localBackup() {
-  return '<section class="panel"><h2>가족 기록 옮기기</h2><p class="help">이 버전은 기록을 현재 브라우저에 저장합니다. 다른 기기로 옮길 때는 백업 파일을 사용하세요.</p><div class="actions"><button class="button ghost" data-backup="export">기록 백업 받기</button><button class="button ghost" data-backup="import">백업에서 가져오기</button><input type="file" accept=".json,application/json" id="backup-file" aria-label="가족 기록 백업 파일" hidden></div></section>';
-}
-async function restoreBackup(input) {
-  const file = input.files[0];
-  input.value = '';
-  if (!file) return;
-  const keyPattern = /^(?:profile\.(?:due|birth|back|care)|task\.[a-z0-9-]+\.(?:status|owner)|item\.[a-z0-9-]+\.(?:target|owned|gift|loan|price)|rule\.[a-z0-9-]+|option\.[a-z0-9-]+)$/;
-  try {
-    if (file.size > 262144) throw Error('size');
-    const backup = JSON.parse(await file.text());
-    if (backup.format !== localKey || !backup.records || typeof backup.records !== 'object' || Array.isArray(backup.records)) throw Error('format');
-    const next = { ...state };
-    for (const [key, datum] of Object.entries(backup.records)) {
-      if (!keyPattern.test(key)) throw Error('key');
-      if (key.startsWith('item.')) {
-        const max = key.endsWith('.price') ? 10000000 : 10000;
-        if (!Number.isInteger(datum) || datum < 0 || datum > max) throw Error('number');
-      } else if (typeof datum !== 'string' || datum.length > 900 || (key.startsWith('profile.') && datum && (!/^\d{4}-\d{2}-\d{2}$/.test(datum) || !Number.isFinite(day(datum))))) throw Error('value');
-      next[key] = datum;
-    }
-    if (!window.confirm('백업에 있는 항목을 현재 기록에 덮어쓸까요?')) return;
-    localStorage.setItem(localKey,JSON.stringify(next));
-    state = next;
-    render();
-    sync.textContent = '백업에서 가져왔습니다.';
-  } catch { sync.textContent = '가져올 수 없는 백업 파일입니다.'; }
-}
-function exportBackup() {
-  const blob = new Blob([JSON.stringify({format:localKey,records:state},null,2)],{type:'application/json'});
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = 'yangyuk-backup.json';
-  link.click();
-  setTimeout(() => URL.revokeObjectURL(url),1000);
-}
-function familyPage(){
-  const dates = [['due','출산예정일',dueDefault],['birth','실제 출생일',''],['back','복직 예정일',''],['care','어린이집 희망 입소일','']];
-  return head('우리 집 기준','가족 일정과 두 분이 합의한 원칙을 기록하세요.')+
-  `<div class="grid"><div class="stack">${principles.map(([id,title,sample])=>`<section class="panel"><h2>${title}</h2><label class="rule">우리 집 원칙<textarea rows="3" maxlength="900" data-key="rule.${id}" placeholder="${esc(sample)}">${esc(value(`rule.${id}`))}</textarea></label><p class="help">예시 · ${sample}</p></section>`).join('')}</div>
-  <aside class="panel profile"><h2>가족 일정</h2><div class="fields">${dates.map(([id,title,fallback])=>`<label>${title}<input type="date" data-key="profile.${id}" value="${esc(value(`profile.${id}`,fallback))}" ${id==='birth'?`max="${today()}"`:''}></label>`).join('')}</div><p class="help">예정일은 출산 준비에, 실제 출생일은 월령 계산에 사용합니다.</p></aside></div>${localBackup()}`;
-}
-const cameraAddressKey = 'baby-guide-camera-origin';
-
-function cameraOrigin(input) {
-  const url = new URL(input.trim());
-  const local = ['localhost', '127.0.0.1'].includes(url.hostname);
-  const vpn = url.hostname.endsWith('.ts.net') && url.protocol === 'https:';
-  if ((local && !['http:', 'https:'].includes(url.protocol)) || (!local && !vpn) ||
-      url.username || url.password || url.pathname !== '/' || url.search || url.hash) {
-    throw new Error('Invalid camera address');
-  }
-  return url.origin;
-}
-
-function cameraPage() {
-  let address = '';
-  try { address = cameraOrigin(localStorage.getItem(cameraAddressKey) || ''); } catch {}
-  const viewer = address && address + '/stream.html?src=babyroom&mode=webrtc,mse';
-  const isLocal = address.startsWith('http://127.0.0.1:') || address.startsWith('http://localhost:');
-  return head('아기방', '집 노트북에서 중계하는 실시간 영상을 확인하세요.') +
-    `<section class="panel camera-panel">
-      <p class="help" role="status" id="camera-status">${address ? '재생 주소가 등록됐어요. 연결 상태는 영상 화면에서 확인할 수 있어요.' : '재생 주소를 등록하면 영상 열기 버튼이 나타나요.'}</p>
-      ${viewer ? `<p><a class="camera-open" href="${esc(viewer)}" target="_blank" rel="noopener noreferrer">실시간 영상 열기</a></p>` : ''}
-      ${isLocal ? '<p class="help">이 주소는 중계 프로그램을 실행하는 노트북에서 열 수 있어요.</p>' : ''}
-      <form id="camera-settings" class="fields">
-        <label>영상 중계 주소<input name="address" type="url" maxlength="254" value="${esc(address)}" placeholder="http://127.0.0.1:1984" spellcheck="false" autocomplete="off" required></label>
-        <div class="camera-actions"><button type="submit">주소 저장</button>
-        ${address ? '<button type="button" data-camera-clear>주소 지우기</button>' : ''}</div>
-      </form>
-      <p class="help">노트북에서는 로컬 주소를, 휴대폰에서는 가족 VPN의 HTTPS 주소를 입력하세요. 이 설정은 현재 브라우저에만 저장됩니다.</p>
-    </section>`;
-}
-
-main.addEventListener('submit', event => {
-  if (event.target.id !== 'camera-settings') return;
-  event.preventDefault();
-  const status = main.querySelector('#camera-status');
-  let address;
-  try { address = cameraOrigin(new FormData(event.target).get('address')); }
-  catch { status.textContent = '노트북의 로컬 주소 또는 VPN의 HTTPS 주소만 입력해 주세요.'; return; }
-  try { localStorage.setItem(cameraAddressKey, address); }
-  catch { status.textContent = '이 브라우저에 주소를 저장할 수 없어요.'; return; }
-  render();
-  main.querySelector('.camera-open').focus();
-});
-
 function render() {
-  const [page,sub] = (location.hash.slice(1) || 'camera').split('/');
-  const present = ({supplies:supplyPage,compare:comparePage,family:familyPage,camera:cameraPage,home})[page] || home;
+  const [page,sub] = (location.hash.slice(1) || 'home').split('/');
+  const present = ({supplies:supplyPage,compare:comparePage,home})[page] || home;
   const currentHref = '#'+(present===home?'home':page);
   for(const link of document.querySelectorAll('nav a')) {
     if(link.getAttribute('href')===currentHref) link.setAttribute('aria-current','page');
@@ -226,16 +113,14 @@ function save(key, newValue, {refresh = false} = {}) {
   catch { sync.textContent = '이 브라우저에서 저장할 수 없음'; }
 }
 function load() {
-  try { state = JSON.parse(localStorage.getItem(localKey) || '{}'); } catch { state = {}; }
+  try { const saved = JSON.parse(localStorage.getItem(localKey) || '{}'); state = Object.fromEntries(Object.entries(saved).filter(([key]) => /^(task|item)\./.test(key))); } catch { state = {}; }
   sync.textContent = '이 브라우저에 저장';
   render();
 }
 main.addEventListener('change', event=>{
   const el=event.target;
-  if (el.id==='backup-file') { restoreBackup(el); return; }
   const key=el.dataset.key;
   if(!key) return;
-  if(el.type==='date' && !el.checkValidity()) { el.reportValidity(); return; }
   const next=el.type==='checkbox'?(el.checked?'done':'todo'):
       el.type==='number'?Math.min(Number(el.max),Math.max(0,Math.floor(Number(el.value)||0))):el.value;
   save(key,next,{refresh:el.type==='checkbox'||el.type==='number'});
@@ -243,15 +128,6 @@ main.addEventListener('change', event=>{
 main.addEventListener('click',event=>{
   const el=event.target.closest('button');
   if(!el) return;
-  if(el.hasAttribute('data-camera-clear')){
-    try { localStorage.removeItem(cameraAddressKey); }
-    catch { main.querySelector('#camera-status').textContent = '저장된 주소를 지울 수 없어요.'; return; }
-    render();
-    main.querySelector('#camera-settings input').focus();
-    return;
-  }
-  if(el.dataset.backup==='export') exportBackup();
-  if(el.dataset.backup==='import') main.querySelector('#backup-file').click();
   if(el.dataset.task) save(`task.${el.dataset.task}.status`,el.dataset.status,{refresh:true});
   if(el.dataset.filter){filter=el.dataset.filter;render();main.querySelector('[data-filter].active')?.focus();}
   if(el.dataset.country){country=el.dataset.country;render();main.querySelector('[data-country].active')?.focus();}
