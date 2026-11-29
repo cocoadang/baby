@@ -3,8 +3,9 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 const page = readFileSync(new URL('dist/index.html', import.meta.url), 'utf8');
-test('public build contains no private endpoint, due date or external script', () => {
-  assert.doesNotMatch(page, /(?:[a-z0-9-]+\.){2}ts\.net|rtsp:\/\/|\/api\/family|\b2027-03-12\b|<script\s+src=/i);
+test('public build starts with no configured due date or private endpoint', () => {
+  assert.match(page, /const dueDefault = '';/);
+  assert.doesNotMatch(page, /(?:[a-z0-9-]+\.){2}ts\.net|rtsp:\/\/|\/api\/family|<script\s+src=/i);
 });
 function render(hash, saved = {}) {
   const main = { addEventListener() {}, querySelectorAll() { return []; }, innerHTML:'' };
