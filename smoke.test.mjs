@@ -46,3 +46,14 @@ test('country evidence preserves missing values, units and separate milestones',
  assert.match(topic,/81\.2%/);
  assert.doesNotMatch(topic,/id="iels-evidence"/);
 });
+test('all six topic pages show sourced comparisons and state their limits', () => {
+ const expected = {talk:'d=0.78',play:'g=0.93',math:'g=0.24',english:'154.5만 원',limits:'72명',money:'12점'};
+ for(const [id,term] of Object.entries(expected)){
+  const html=render('#compare/'+id);
+  assert.ok(html.includes(term),id);
+  assert.ok(html.includes('출처 원문'),id);
+  assert.ok(!html.includes('집단별 수치는 아직 확보하지 못했습니다'),id);
+ }
+ assert.match(render('#compare/english'),/17\.0%/);
+ assert.match(render('#compare/money'),/15세/);
+});

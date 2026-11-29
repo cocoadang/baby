@@ -350,6 +350,65 @@ function evidenceOverview(){
  ${source('https://repo.kicce.re.kr/handle/2019.oak/5817','육아정책연구소 한국아동패널')}
  </details></section>`;
 }
+const topicEvidence = {
+ "talk": [
+  "PNAS · 무작위 비교 · 2020",
+  "부모 코칭을 받은 집단과 받지 않은 집단",
+  "생후 6개월부터 영어 사용 가정 71곳을 분석했습니다(코칭 48곳·대조 23곳). 18개월 결과는 70명 기준으로, 코칭 집단이 앞섰습니다.",
+  "녹음에서 확인한 말소리 중 단어 비율: 효과크기 d=0.78|부모가 보고한 표현 어휘: d=0.53",
+  "효과크기는 표준화한 차이로, 단어 수나 퍼센트가 아닙니다. 모든 가정에서 같은 차이를 보이거나 최적 대화 횟수를 뜻하지 않습니다.",
+  "https://ilabs.uw.edu/sites/default/files/2020_ferjanramirez_lytle_kuhl_NAS.pdf"
+ ],
+ "play": [
+  "Child Development · 연구 종합 · 2022",
+  "안내가 있는 놀이와 자유놀이",
+  "놀이를 그대로 두는 방식과 어른이 목표나 단서를 주는 방식을 비교했습니다.",
+  "공간 어휘: 안내가 있는 놀이 쪽 효과크기 g=0.93",
+  "이 결과는 공간 어휘에 한정됩니다. 자유놀이 전반이나 특정 국가의 교실 사례가 더 낫다는 뜻은 아닙니다.",
+  "https://pubmed.ncbi.nlm.nih.gov/35018635/"
+ ],
+ "math": [
+  "Child Development · 연구 종합 · 2022",
+  "안내가 있는 놀이와 직접 가르치기",
+  "유아기 수학 관련 평가를 종합했습니다. 아래 숫자는 점수나 정답률이 아닌 표준화한 차이입니다.",
+  "기초 수학: g=0.24 (95% 신뢰구간 0.12~0.35, 2개 연구)|도형 이해: g=0.63 (95% 신뢰구간 0.17~1.09, 3개 연구)",
+  "두 결과 모두 안내가 있는 놀이에 유리했습니다. 장기 성취나 모든 수학 영역에 같은 효과가 있다는 뜻은 아닙니다.",
+  "https://ueaeprints.uea.ac.uk/id/eprint/90660/1/Child_Development_2022_Skene_Can_guidance_during_play_enhance_children_s_learning_and_development_in_educational.pdf"
+ ],
+ "english": [
+  "장기 성과 비교 · 미확인",
+  "비용은 확인, 장기 영어 성과는 미확인",
+  "교육부 시험조사는 참여와 비용을 조사한 자료입니다. 비용이나 등록률을 영어 실력의 효과로 해석하지 않습니다.",
+  "",
+  "같은 연령에서 반일제 영어학원에 다닌 집단과 다니지 않은 집단의 장기 성과를 공통 기준으로 비교한 수치는 확인하지 못했습니다.",
+  "https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=102822&lev=0&m=020402"
+ ],
+ "limits": [
+  "Journal of Pediatric Nursing · 무작위 비교 · 2023",
+  "부모교육, 대화 프로그램, 무개입 비교",
+  "만 3~6세 자녀의 부모 72명이 참여했습니다. 긍정적 훈육 교육은 온라인 8회였고, 대조군은 자유 교류 프로그램 또는 무개입으로 나눴습니다.",
+  "훈육 교육 집단에서 자녀와의 협력이 늘었고, 부모-자녀 소통과 경청은 교육군과 자유 교류군 모두에서 개선됐습니다.",
+  "장난감을 던지는 단일 행동의 변화나 그 순간 어떤 말이 더 효과적인지 비교한 연구는 아닙니다.",
+  "https://pubmed.ncbi.nlm.nih.gov/37344344/"
+ ],
+ "money": [
+  "OECD PISA 금융 이해력 · 2022 · 15세",
+  "부모와 소비 결정을 이야기하는 빈도",
+  "참여 OECD 국가·경제의 평균에서 15세의 자기보고 응답을 비교했습니다.",
+  "64%가 주 1~2회 또는 월 1~2회 부모와 자신의 소비 결정을 이야기했습니다.|주간·월간 대화 집단이 거의 또는 전혀 하지 않는 집단보다 금융 이해력 12점 높았습니다(학생 특성 고려 후).",
+  "15세의 관찰 자료로, 대화가 점수 차이를 만들었다거나 첫 용돈의 적정 나이를 보여주지는 않습니다.",
+  "https://www.oecd.org/en/publications/2024/06/pisa-2022-results-volume-iv_125a58b3/full-report/component-5.html"
+ ]
+};
+function topicResult(id){
+ const [badge,title,design,findings,limit,url]=topicEvidence[id];
+ return `<section class="panel" aria-labelledby="topic-evidence"><h2 id="topic-evidence">결과 집단 비교</h2><p><span class="badge">${badge}</span></p><h3>${title}</h3><p>${design}</p>${findings?`<ul>${findings.split('|').map(s=>`<li>${s}</li>`).join('')}</ul>`:''}<p class="meta">${limit}</p>${source(url,'출처 원문')}</section>`;
+}
+function topicFrequency(id){
+ if(id==='english')return `<p>2024년 시험조사에서 만 5세 <strong>전체 사교육 참여율은 81.2%</strong>였습니다. 가정양육 유아의 하루 3시간 이상 <strong>전체 반일제 학원 참여율은 17.0%</strong>였습니다. 반일제 영어학원 참여 유아의 월평균 비용은 <strong>154.5만 원</strong>이었습니다.</p><p class="meta">17.0%는 영어학원만의 참여율이 아닙니다. 시험조사로, 국가승인통계는 아닙니다.</p>${source('https://repo.kicce.re.kr/bitstream/2019.oak/5846/4/SP2504.pdf','육아정책연구소 정리 · 25~26쪽')}`;
+ if(id==='money')return `<p>참여 OECD 국가·경제에서 15세의 <strong>64%</strong>가 주간 또는 월간으로 부모와 자신의 소비 결정을 이야기했다고 답했습니다. 유아·초등의 첫 용돈 시작 비율은 아닙니다.</p>${source('https://www.oecd.org/en/publications/2024/06/pisa-2022-results-volume-iv_125a58b3/full-report/component-5.html','OECD PISA 금융 이해력 조사')}`;
+ return '<p class="meta">이 행동이 같은 연령에서 얼마나 흔한지 보여주는 비교 통계는 확인하지 못했습니다. 아래 연구는 행동의 빈도가 아니라 집단별 결과를 보여줍니다.</p>';
+}
 function comparePage(sub){
   const t = topics.find(k=>k[0]===sub);
   if(t){
@@ -357,10 +416,10 @@ function comparePage(sub){
     const selected = cases.filter(row=>row[1]===id);
     return `<a href="#compare">비교 목록</a>`+head(title,intro)+`<div class="grid"><div class="stack">
     <section class="panel"><span class="badge">${area} · ${age}</span><h2>얼마나 흔한가</h2>
-    ${id==='english'?`<p>한국 2024년 시험조사에서 만 5세 전체 사교육 참여율은 <strong>81.2%</strong>였습니다. 반일제 영어학원 참여율과 주당 이용시간 중위값은 이 수치로 알 수 없습니다.</p>${source('https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105780&lev=0&m=020','교육부 원문')}`:'<p>동일 연령·정의로 비교할 참여율과 시간 분포는 확보 자료가 없습니다.</p>'}</section>
+    ${topicFrequency(id)}</section>
     ${selected.length?`<section><div class="section-head"><h2>현장 사례</h2></div><div class="cards">${selected.map(caseCard).join('')}</div></section>`:''}
     <section><div class="section-head"><h2>연구와 권고</h2></div><div class="stack">${research[id].map(([kind,name,desc,url])=>`<article class="tile"><span class="badge">${kind}</span><h3>${name}</h3><p>${desc}</p>${source(url)}</article>`).join('')}</div></section></div>
-    <aside class="stack"><section class="panel"><h2>결과 집단 비교</h2><p>이 질문을 직접 다룬 연구가 있을 때만 같은 연령과 지표로 비교합니다. 국가별 검사 점수로 대신하지 않습니다.</p><p class="empty">이 질문에 연결된 집단별 수치는 아직 확보하지 못했습니다.</p>${source('https://www.oecd.org/en/about/projects/international-early-learning-and-child-well-being-study.html','OECD 5세 국제 비교 자료')}${source('https://repo.kicce.re.kr/handle/2019.oak/5817','한국아동패널 연구')}</section>
+    <aside class="stack">${topicResult(id)}
     <section class="panel"><h2>우리 집 결정</h2><label class="rule">이 질문에 대한 메모<textarea maxlength="900" data-key="rule.topic-${id}">${esc(value(`rule.topic-${id}`))}</textarea></label></section></aside></div>`;
   }
   const groups = ['전체','생활과 관계','배움과 교육','돈과 선택'];
