@@ -8,6 +8,10 @@ test('public build contains only a same-origin exit link, never a video embed or
   assert.match(page, /href="\/baby-room" rel="noreferrer">아기방 보기/);
   assert.doesNotMatch(page, /(?:[a-z0-9-]+\.){2}ts\.net|rtsp:\/\/|\/api\/family|<iframe|<video|<script\s+src=|#family|camera-settings|profile\.|backup-file|\bfetch\(/i);
 });
+test('name garden is a main navigation link to the existing site', () => {
+  const nav = page.match(/<nav\b[^>]*>([\s\S]*?)<\/nav>/)?.[1] ?? '';
+  assert.ok(nav.includes("<a href=\"https://name.dsoom.com/\" rel=\"noreferrer\">이름 짓기</a>"));
+});
 function render(hash, saved = {}) {
   const main = { addEventListener() {}, querySelectorAll() { return []; }, innerHTML:'' };
   const sync = {};
@@ -30,4 +34,15 @@ test('public menu panels render independently of the home PC', () => {
   assert.match(render('#supplies'), /출산 준비물/);
   assert.match(render('#compare'), /나라별 양육·교육 비교/);
   assert.match(render('#home/early'), /0[~–]3개월/);
+});
+
+test('country evidence preserves missing values, units and separate milestones', () => {
+ const html = render('#compare');
+ for (const label of ['만 3~5세 유아교육·초등교육 등록률','만 5세 공통검사 결과','15세 결과도 보기','2024년','OECD IELS','P25·P50·P75']) assert.ok(html.includes(label),label);
+ assert.match(html, /<th scope="row">한국<\/th>[^\n]*?96%/);
+ assert.match(html, /<th scope="row">한국<\/th><td><span[^>]*>기초 문해<\/span><span>544점<\/span>/);
+ assert.match(html, /<th scope="row">싱가포르<\/th><td><span[^>]*>만 3세 유아교육<\/span><span>—<\/span>/);
+ const topic = render('#compare/english');
+ assert.match(topic,/81\.2%/);
+ assert.doesNotMatch(topic,/id="iels-evidence"/);
 });

@@ -72,6 +72,284 @@ function supplyPage() {
 function caseCard([nation,id,title,desc,url]) {
   return `<article class="tile"><span class="badge">${nation}</span><h3>${title}</h3><p>${desc}</p>${source(url)}</article>`;
 }
+const countryEvidence = [
+ [
+  "ece",
+  "만 3~5세 유아교육·초등교육 등록률",
+  "2024년 · OECD 교육통계",
+  [
+   "만 3세 유아교육",
+   "만 4세 유아교육",
+   "만 5세 유아교육",
+   "만 5세 초등교육"
+  ],
+  [
+   "%",
+   "%",
+   "%",
+   "%"
+  ],
+  [
+   [
+    "한국",
+    96,
+    97,
+    94,
+    0
+   ],
+   [
+    "일본",
+    90,
+    97,
+    98,
+    0
+   ],
+   [
+    "핀란드",
+    87,
+    91,
+    93,
+    0
+   ],
+   [
+    "프랑스",
+    100,
+    100,
+    99,
+    1
+   ],
+   [
+    "영국",
+    98,
+    98,
+    0,
+    97
+   ],
+   [
+    "에스토니아",
+    88,
+    91,
+    93,
+    0
+   ],
+   [
+    "미국*",
+    41,
+    67,
+    86,
+    4
+   ],
+   [
+    "싱가포르",
+    null,
+    null,
+    null,
+    null
+   ],
+   [
+    "OECD 평균",
+    77,
+    90,
+    86,
+    11
+   ]
+  ],
+  "유아교육은 국제분류 ISCED 0 등록률입니다. 그 밖의 보육이나 사교육은 포함하지 않습니다. 영국의 만 5세는 대부분 초등교육으로 분류됩니다. *미국은 ISCED 01을 제외합니다. —는 이 표에 비교값이 없다는 뜻입니다.",
+  "OECD Education at a Glance 2026 · 표 B1.2",
+  "https://www.oecd.org/en/publications/education-at-a-glance-2026_b4968bbc-en/full-report/how-has-participation-in-early-childhood-education-and-care-evolved-across-age-groups-and-countries_ea5deac7.html"
+ ],
+ [
+  "iels",
+  "만 5세 공통검사 결과",
+  "2025년 · OECD IELS",
+  [
+   "기초 문해",
+   "기초 수리",
+   "실행기능",
+   "사회·정서"
+  ],
+  [
+   "점",
+   "점",
+   "점",
+   "점"
+  ],
+  [
+   [
+    "한국",
+    544,
+    547,
+    564,
+    501
+   ],
+   [
+    "잉글랜드",
+    535,
+    516,
+    503,
+    511
+   ],
+   [
+    "네덜란드",
+    497,
+    489,
+    483,
+    498
+   ],
+   [
+    "아랍에미리트",
+    488,
+    496,
+    499,
+    507
+   ],
+   [
+    "몰타",
+    479,
+    503,
+    493,
+    507
+   ],
+   [
+    "벨기에 플란데런",
+    483,
+    483,
+    497,
+    497
+   ],
+   [
+    "아제르바이잔 바쿠·숨가이트",
+    483,
+    520,
+    497,
+    501
+   ],
+   [
+    "브라질 3개 주",
+    502,
+    456,
+    465,
+    481
+   ]
+  ],
+  "참여 지역 평균을 500점으로 맞춘 척도입니다. 실행기능·사회정서는 여러 영역의 종합점수입니다. 한국은 유아교육·보육기관에 다니는 만 5세를 대표합니다. 브라질은 세아라·파라·상파울루 주입니다. 작은 차이는 통계적으로 유의하지 않을 수 있으며, 특정 양육 방식의 효과는 아닙니다.",
+  "OECD Building Strong Foundations for Life · 표 3.1·3.2",
+  "https://www.oecd.org/en/publications/building-strong-foundations-for-life_02bf8efe-en/full-report/how-five-year-olds-are-faring_4d62c702.html"
+ ],
+ [
+  "pisa",
+  "15세 학업 성취 결과",
+  "2025년 · OECD PISA · 별도 참고",
+  [
+   "수학",
+   "읽기",
+   "과학",
+   "높은 성취",
+   "기초 미달"
+  ],
+  [
+   "점",
+   "점",
+   "점",
+   "%",
+   "%"
+  ],
+  [
+   [
+    "한국",
+    522,
+    501,
+    526,
+    28.1,
+    9.4
+   ],
+   [
+    "일본",
+    525,
+    503,
+    538,
+    27.1,
+    8.8
+   ],
+   [
+    "핀란드",
+    469,
+    474,
+    504,
+    14,
+    15.7
+   ],
+   [
+    "프랑스",
+    458,
+    456,
+    483,
+    9.8,
+    21.3
+   ],
+   [
+    "영국",
+    488,
+    494,
+    511,
+    18.2,
+    12
+   ],
+   [
+    "에스토니아",
+    508,
+    499,
+    527,
+    18,
+    7.4
+   ],
+   [
+    "미국*",
+    463,
+    490,
+    502,
+    17.8,
+    17.5
+   ],
+   [
+    "싱가포르",
+    563,
+    535,
+    560,
+    42.3,
+    6.8
+   ],
+   [
+    "OECD 평균",
+    463,
+    461,
+    482,
+    11.9,
+    19.7
+   ]
+  ],
+  "높은 성취는 수학·읽기·과학 중 한 과목 이상 5~6수준, 기초 미달은 세 과목 모두 2수준 미만입니다. 상·하위 25%와는 다른 기준입니다. *미국은 일부 표본 기준 미충족으로 해석에 주의가 필요합니다. 만 5세와 같은 아이를 추적한 결과가 아닙니다.",
+  "OECD PISA 2025 · 표 I.1",
+  "https://www.oecd.org/en/publications/pisa-2025-results-volume-i_73451bc5-en/full-report/executive-summary_3701b0ef.html"
+ ]
+];
+function evidenceTable([key,title,badge,cols,units,rows,note,label,url]) {
+ const fmt=(v,i)=>v===null?'—':((key==='pisa'&&i>=3)?v.toFixed(1):String(v))+units[i];
+ return `<section class="panel evidence-panel" aria-labelledby="${key}-evidence"><span class="badge">${badge}</span><h3 id="${key}-evidence">${title}</h3><table class="evidence-table" aria-labelledby="${key}-evidence"><thead><tr><th scope="col">국가·지역</th>${cols.map(c=>`<th scope="col">${c}</th>`).join('')}</tr></thead><tbody>${rows.map(([place,...values])=>`<tr${place==='한국'?' class="evidence-korea"':''}><th scope="row">${place}</th>${values.map((v,i)=>`<td><span class="evidence-cell-label" aria-hidden="true">${cols[i]}</span><span>${fmt(v,i)}</span></td>`).join('')}</tr>`).join('')}</tbody></table><p class="meta">${note}</p>${source(url,label)}</section>`;
+}
+function evidenceOverview(){
+ return `<section class="stack" aria-label="나라별 공식 통계"><h2 class="section-head">공식 통계로 비교</h2>
+ ${evidenceTable(countryEvidence[0])}${evidenceTable(countryEvidence[1])}
+ <details class="panel" data-item="country-later"><summary><strong>15세 결과도 보기</strong></summary>${evidenceTable(countryEvidence[2])}</details>
+ <details class="panel" data-item="country-method"><summary><strong>자료 출처와 비교 기준</strong></summary>
+ <ul><li><strong>얼마나 흔한가:</strong> OECD 기관 등록률은 같은 연령·연도로 비교합니다. 한국 사교육비는 교육부 시험조사를 별도로 봅니다. 전체 사교육 참여율을 반일제 영어학원 참여율로 대신하지 않습니다.</li>
+ <li><strong>같은 나라 안에서도 얼마나 다른가:</strong> 평균을 중위값으로 쓰지 않습니다. 같은 방식으로 계산할 수 있는 경우에만 P25·P50·P75(25·50·75백분위)를 표시합니다. 검사 점수로 나눈 집단과 가정 여건으로 나눈 집단은 구분합니다.</li>
+ <li><strong>나중에 어떻게 됐는가:</strong> 한국아동패널처럼 같은 아이를 추적한 연구에서만 이후 결과를 연결합니다. 국가 평균이나 교실 사례를 개인의 장기 효과로 해석하지 않습니다.</li></ul>
+ ${source('https://www.oecd.org/en/about/projects/international-early-learning-and-child-well-being-study.html','OECD IELS 원자료 안내')}
+ ${source('https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105780&lev=0&m=020','교육부 영유아 사교육 자료')}
+ ${source('https://repo.kicce.re.kr/handle/2019.oak/5817','육아정책연구소 한국아동패널')}
+ </details></section>`;
+}
 function comparePage(sub){
   const t = topics.find(k=>k[0]===sub);
   if(t){
@@ -82,17 +360,16 @@ function comparePage(sub){
     ${id==='english'?`<p>한국 2024년 시험조사에서 만 5세 전체 사교육 참여율은 <strong>81.2%</strong>였습니다. 반일제 영어학원 참여율과 주당 이용시간 중위값은 이 수치로 알 수 없습니다.</p>${source('https://www.moe.go.kr/boardCnts/viewRenew.do?boardID=294&boardSeq=105780&lev=0&m=020','교육부 원문')}`:'<p>동일 연령·정의로 비교할 참여율과 시간 분포는 확보 자료가 없습니다.</p>'}</section>
     ${selected.length?`<section><div class="section-head"><h2>현장 사례</h2></div><div class="cards">${selected.map(caseCard).join('')}</div></section>`:''}
     <section><div class="section-head"><h2>연구와 권고</h2></div><div class="stack">${research[id].map(([kind,name,desc,url])=>`<article class="tile"><span class="badge">${kind}</span><h3>${name}</h3><p>${desc}</p>${source(url)}</article>`).join('')}</div></section></div>
-    <aside class="stack"><section class="panel"><h2>결과 집단 비교</h2><p>같은 나이와 같은 지표에서 상위 25% · 가운데 50% · 하위 25%를 비교합니다.</p><p class="empty">이 질문에 연결된 집단별 수치는 아직 확보하지 못했습니다.</p>${source('https://www.oecd.org/en/publications/early-learning-and-child-well-being_3990407f-en.html','OECD 5세 국제 비교 자료')}${source('https://repo.kicce.re.kr/handle/2019.oak/5817','한국아동패널 연구')}</section>
+    <aside class="stack"><section class="panel"><h2>결과 집단 비교</h2><p>이 질문을 직접 다룬 연구가 있을 때만 같은 연령과 지표로 비교합니다. 국가별 검사 점수로 대신하지 않습니다.</p><p class="empty">이 질문에 연결된 집단별 수치는 아직 확보하지 못했습니다.</p>${source('https://www.oecd.org/en/about/projects/international-early-learning-and-child-well-being-study.html','OECD 5세 국제 비교 자료')}${source('https://repo.kicce.re.kr/handle/2019.oak/5817','한국아동패널 연구')}</section>
     <section class="panel"><h2>우리 집 결정</h2><label class="rule">이 질문에 대한 메모<textarea maxlength="900" data-key="rule.topic-${id}">${esc(value(`rule.topic-${id}`))}</textarea></label></section></aside></div>`;
   }
-  const groupSummary = '<section class="panel"><h2>5세 공통검사에서 관찰된 차이</h2><p>OECD IELS에서 가정의 사회경제적 여건에 따른 초기 언어 격차는 잉글랜드와 미국이 비슷했고, 에스토니아는 더 작았습니다. 초기 수리 격차는 잉글랜드가 미국보다 작았습니다. 이 사례의 집단 기준은 가정 여건입니다.</p>' + source('https://www.oecd.org/en/publications/early-learning-and-child-well-being-in-england_c235abf9-en/full-report/children-s-emergent-literacy-and-emergent-numeracy-outcomes-in-england_ea805a03.html','OECD 공통검사 결과')+'</section>';
   const groups = ['전체','생활과 관계','배움과 교육','돈과 선택'];
   const nations = ['전체',...cases.map(row=>row[0])];
-  return head('나라별 양육·교육 비교','지금 고민하는 질문으로 들어가거나, 나라별 교실 사례를 살펴보세요.')+
-  `<section><h2 class="section-head">질문으로 보기</h2><div class="filters" aria-label="주제">${groups.map(g=>`<button class="chip ${g===filter?'active':''}" aria-pressed="${g===filter}" data-filter="${g}">${g}</button>`).join('')}</div>
+  return head('나라별 양육·교육 비교','공식 통계로 먼저 비교하고, 궁금한 질문과 교실 사례를 살펴보세요.')+
+  evidenceOverview()+`<section class="pagehead"><h2 class="section-head">질문으로 보기</h2><div class="filters" aria-label="주제">${groups.map(g=>`<button class="chip ${g===filter?'active':''}" aria-pressed="${g===filter}" data-filter="${g}">${g}</button>`).join('')}</div>
   <div class="cards">${topics.filter(t=>filter==='전체'||filter===t[1]).map(([id,area,age,title,intro])=>`<article class="tile"><span class="badge">${area} · ${age}</span><br><a class="title" href="#compare/${id}">${title}</a><p>${intro}</p></article>`).join('')}</div></section>
   <section class="pagehead"><h2 class="section-head">나라별 현장 사례</h2><div class="filters" aria-label="국가">${nations.map(n=>`<button class="chip ${n===country?'active':''}" aria-pressed="${n===country}" data-country="${n}">${n}</button>`).join('')}</div>
-  <div class="cards">${cases.filter(row=>country==='전체'||row[0]===country).map(caseCard).join('')}</div></section>` + groupSummary;
+  <div class="cards">${cases.filter(row=>country==='전체'||row[0]===country).map(caseCard).join('')}</div></section>`;
 }
 function render() {
   const [page,sub] = (location.hash.slice(1) || 'home').split('/');
